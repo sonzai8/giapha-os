@@ -1,7 +1,6 @@
 import config from '@/app/config'
 import type { Locale } from '@/lib/i18n/messages'
 
-const REPOSITORY_URL = 'https://github.com/homielab/giapha-os'
 const LICENSE_URL = 'https://opensource.org/licenses/MIT'
 
 export type JsonLd = Record<string, unknown>
@@ -45,7 +44,6 @@ export function softwareApplicationJsonLd({
     description,
     inLanguage: locale,
     license: LICENSE_URL,
-    codeRepository: REPOSITORY_URL,
     isAccessibleForFree: true
   }
 }

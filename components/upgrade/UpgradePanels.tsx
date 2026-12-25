@@ -73,11 +73,10 @@ export function SystemUpdatedPanel() {
 }
 
 export function SourceStatusCard({
-  status,
-  sourceNeedsUpdate
+  status
 }: {
   status: MigrationStatus
-  sourceNeedsUpdate: boolean
+  sourceNeedsUpdate?: boolean
 }) {
   const { t } = useI18n()
   const isCurrent = status.source.state === 'current'
@@ -107,15 +106,6 @@ export function SourceStatusCard({
         </p>
         {status.source.error && (
           <p className='mt-2 text-sm text-ink-muted'>{status.source.error}</p>
-        )}
-        {sourceNeedsUpdate && (
-          <a
-            href={status.source.readmeUrl}
-            target='_blank'
-            rel='noreferrer'
-            className='mt-3 inline-flex text-sm font-medium text-primary underline underline-offset-2'>
-            {t('sourceUpdateGuide')}
-          </a>
         )}
       </div>
     </section>

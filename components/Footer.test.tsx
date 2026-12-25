@@ -8,7 +8,7 @@ import { I18nContext } from '@/lib/i18n/useI18n'
 
 const noop = () => {}
 
-function render(locale: 'vi' | 'en') {
+function render(locale: 'vi' | 'en', showDisclaimer = false) {
   const dict = messages[locale]
   return renderToStaticMarkup(
     <I18nContext.Provider
@@ -18,22 +18,26 @@ function render(locale: 'vi' | 'en') {
         setLocale: noop,
         t: (key, values) => interpolate(dict[key], values)
       }}>
-      <Footer />
+      <Footer showDisclaimer={showDisclaimer} />
     </I18nContext.Provider>
   )
 }
 
-describe('Footer credit', () => {
-  test('is translated between the two links', () => {
-    expect(render('vi')).toContain('</a>bởi<a')
-    expect(render('en')).toContain('</a>by<a')
+describe('Footer', () => {
+  test('renders nothing without disclaimer and omits author/UI credits', () => {
+    for (const locale of ['vi', 'en'] as const) {
+      expect(render(locale, false)).toBe('')
+    }
   })
 
-  test('credits Vietnam UI with a link', () => {
+  test('renders disclaimer without author or UI kit links', () => {
     for (const locale of ['vi', 'en'] as const) {
-      const html = render(locale)
-      expect(html).toContain(messages[locale].footerUiKit)
-      expect(html).toContain('href="https://vui.homielab.com"')
+      const html = render(locale, true)
+      expect(html).toContain(messages[locale].footerDisclaimer)
+      expect(html).not.toContain('homielab')
+      expect(html).not.toContain('HomieLab')
+      expect(html).not.toContain('Vietnam UI')
+      expect(html).not.toContain('github.com')
     }
   })
 })

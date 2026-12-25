@@ -25,7 +25,7 @@ describe('softwareApplicationJsonLd', () => {
     expect(data.inLanguage).toBe('en')
     expect(String(data.url)).toEndWith('/about')
     expect(data.license).toContain('MIT')
-    expect(data.codeRepository).toBe('https://github.com/homielab/giapha-os')
+    expect(data.codeRepository).toBeUndefined()
   })
 })
 
