@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
+import { getRequestOrigin } from '@/lib/siteUrl'
 import { nextParamFor, safeNextPath } from '@/utils/safeNextPath'
 
 import { supabaseUrl as readSupabaseUrl, supabasePublishableKey } from './env'
@@ -120,7 +121,7 @@ export async function updateSession(request: NextRequest) {
   if (isLoginPage && user && !isServerAction) {
     const url = new URL(
       safeNextPath(request.nextUrl.searchParams.get('next')),
-      request.nextUrl.origin
+      getRequestOrigin(request)
     )
     return redirectWithCookies(url, supabaseResponse)
   }

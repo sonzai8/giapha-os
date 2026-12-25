@@ -1,18 +1,20 @@
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 
+import { getRequestOrigin } from '@/lib/siteUrl'
 import { notifyAdminIfPending } from '@/utils/approval-notification'
 import { safeNextPath } from '@/utils/safeNextPath'
 import { createClient } from '@/utils/supabase/server'
 
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url)
+  const origin = getRequestOrigin(request)
   const code = requestUrl.searchParams.get('code')
   const authError = requestUrl.searchParams.get('error')
 
   if (authError) {
     return NextResponse.redirect(
-      new URL('/login?error=auth_callback_failed', requestUrl.origin)
+      new URL('/login?error=auth_callback_failed', origin)
     )
   }
 
@@ -23,7 +25,7 @@ export async function GET(request: Request) {
 
     if (error) {
       return NextResponse.redirect(
-        new URL('/login?error=auth_callback_failed', requestUrl.origin)
+        new URL('/login?error=auth_callback_failed', origin)
       )
     }
 
@@ -45,5 +47,5 @@ export async function GET(request: Request) {
   // The page a shared link pointed to (?next= set by /login), same-site
   // dashboard pages only; otherwise /dashboard.
   const next = safeNextPath(requestUrl.searchParams.get('next'))
-  return NextResponse.redirect(new URL(next, requestUrl.origin))
+  return NextResponse.redirect(new URL(next, origin))
 }

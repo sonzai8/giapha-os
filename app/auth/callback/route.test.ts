@@ -56,4 +56,44 @@ describe('/auth/callback', () => {
       'https://giapha.example/login?error=auth_callback_failed'
     )
   })
+
+  test('uses APP_URL instead of 0.0.0.0:3000 behind Docker standalone', async () => {
+    const prev = process.env.APP_URL
+    process.env.APP_URL = 'https://xn--hphan-281b.vn'
+    try {
+      const res = await GET(new Request('https://0.0.0.0:3000/auth/callback'))
+      expect(res.headers.get('location')).toBe(
+        'https://xn--hphan-281b.vn/dashboard'
+      )
+    } finally {
+      if (prev === undefined) delete process.env.APP_URL
+      else process.env.APP_URL = prev
+    }
+  })
+
+  test('falls back to forwarded headers when APP_URL is unset', async () => {
+    const prevApp = process.env.APP_URL
+    const prevVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL
+    delete process.env.APP_URL
+    delete process.env.VERCEL_PROJECT_PRODUCTION_URL
+    try {
+      const res = await GET(
+        new Request('https://0.0.0.0:3000/auth/callback?error=access_denied', {
+          headers: {
+            'x-forwarded-host': 'xn--hphan-281b.vn',
+            'x-forwarded-proto': 'https'
+          }
+        })
+      )
+      expect(res.headers.get('location')).toBe(
+        'https://xn--hphan-281b.vn/login?error=auth_callback_failed'
+      )
+    } finally {
+      if (prevApp === undefined) delete process.env.APP_URL
+      else process.env.APP_URL = prevApp
+      if (prevVercel === undefined)
+        delete process.env.VERCEL_PROJECT_PRODUCTION_URL
+      else process.env.VERCEL_PROJECT_PRODUCTION_URL = prevVercel
+    }
+  })
 })
