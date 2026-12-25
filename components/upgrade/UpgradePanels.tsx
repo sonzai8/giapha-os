@@ -107,6 +107,17 @@ export function SourceStatusCard({
         {status.source.error && (
           <p className='mt-2 text-sm text-ink-muted'>{status.source.error}</p>
         )}
+        {/* Ẩn link hướng dẫn cập nhật trỏ tới repo tác giả để dễ merge khi nâng cấp
+        {sourceNeedsUpdate && (
+          <a
+            href={status.source.readmeUrl}
+            target='_blank'
+            rel='noreferrer'
+            className='mt-3 inline-flex text-sm font-medium text-primary underline underline-offset-2'>
+            {t('sourceUpdateGuide')}
+          </a>
+        )}
+        */}
       </div>
     </section>
   )

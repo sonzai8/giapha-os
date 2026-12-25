@@ -96,6 +96,7 @@ export function AuthAlerts({
 }
 
 export function SsoNotice({ show, text }: { show: boolean; text: string }) {
+  // const { t } = useI18n()
   if (!show) return null
   return (
     <m.div
@@ -104,6 +105,17 @@ export function SsoNotice({ show, text }: { show: boolean; text: string }) {
       className='vui-alert'
       data-tone='info'>
       <p className='vui-alert-text'>{text}</p>
+      {/* Ẩn link hướng dẫn trỏ tới repo tác giả để dễ merge khi nâng cấp
+      <p className='vui-alert-text'>
+        <a
+          href={t('ssoGuideUrl')}
+          target='_blank'
+          rel='noopener noreferrer'
+          className='vui-link font-medium'>
+          {t('ssoGuide')}
+        </a>
+      </p>
+      */}
     </m.div>
   )
 }

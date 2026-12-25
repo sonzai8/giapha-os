@@ -2,6 +2,7 @@
 
 import { m } from 'framer-motion'
 import { ArrowLeft, Info, ShieldAlert } from 'lucide-react'
+// import { Mail } from 'lucide-react'
 import Link from 'next/link'
 
 import Footer from '@/components/Footer'
@@ -96,6 +97,27 @@ export default function AboutContent({ siteName }: AboutContentProps) {
                   </li>
                 </ul>
               </div>
+
+              {/* Ẩn mục liên hệ tác giả để dễ merge khi nâng cấp phiên bản
+              <div className='mt-8 mb-4 flex items-center gap-3 border-t border-line pt-8'>
+                <div className='rounded-md bg-info-soft p-2.5 text-info'>
+                  <Mail className='size-5' aria-hidden='true' />
+                </div>
+                <h2 className='font-display text-heading font-semibold text-ink'>
+                  {t('contactTitle')}
+                </h2>
+              </div>
+
+              <p className='mb-8 text-sm leading-relaxed text-ink-muted'>
+                {t('contactText')}
+                {` `}
+                <a
+                  href='mailto:giaphaos@homielab.com'
+                  className='vui-link font-medium'>
+                  giaphaos@homielab.com
+                </a>
+              </p>
+              */}
             </div>
           </div>
         </m.div>

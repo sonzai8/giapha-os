@@ -526,6 +526,8 @@ export const messages = {
     ssoError:
       'SSO chưa được cấu hình đầy đủ. Vui lòng liên hệ quản trị viên hoặc xem hướng dẫn.',
     ssoGuide: 'Xem hướng dẫn cấu hình SSO',
+    // ssoGuideUrl:
+    //   'https://github.com/homielab/giapha-os/blob/main/docs/vi/tai-khoan.md#đăng-nhập-bằng-google-và-facebook',
     ssoGuideUrl: '',
     sourceCodeLabel: 'Mã nguồn',
     noAccount: 'Chưa có tài khoản? Đăng ký ngay',
@@ -1943,6 +1945,8 @@ export const messages = {
     ssoError:
       'SSO is not fully configured. Please contact an administrator or view the setup guide.',
     ssoGuide: 'View the SSO setup guide',
+    // ssoGuideUrl:
+    //   'https://github.com/homielab/giapha-os/blob/main/docs/en/accounts.md#sign-in-with-google-and-facebook',
     ssoGuideUrl: '',
     sourceCodeLabel: 'Source code',
     noAccount: "Don't have an account? Sign up now",
